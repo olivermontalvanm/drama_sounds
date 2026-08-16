@@ -1,0 +1,247 @@
+:root {
+  --bg: #14141c;
+  --panel: #1e1e29;
+  --panel-alt: #262635;
+  --text: #eee8f0;
+  --text-dim: #a7a3b3;
+  --accent: #b4886b;
+  --accent-strong: #d9a877;
+  --danger: #c65b5b;
+  --border: #33333f;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #14141c, #1a1a24 60%, #14141c);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app-header {
+  padding: 28px 20px 18px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.8rem;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.danger-btn {
+  margin-top: 14px;
+  background: var(--danger);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.danger-btn:hover { opacity: 0.85; }
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 18px 22px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.hint {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin: -4px 0 14px;
+}
+
+.empty-state {
+  padding: 10px 0 4px;
+}
+
+.file-btn {
+  display: inline-block;
+  background: var(--panel-alt);
+  border: 1px dashed var(--accent);
+  color: var(--accent-strong);
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  transition: background 0.15s;
+}
+.file-btn:hover { background: #2f2f40; }
+
+.track {
+  background: var(--panel-alt);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.hidden { display: none !important; }
+
+.track-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.track-row:last-child { margin-bottom: 0; }
+
+.track-name {
+  flex: 1;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.play-btn {
+  background: var(--accent);
+  border: none;
+  color: #1a1a1a;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.play-btn:hover { background: var(--accent-strong); }
+
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px 8px;
+}
+.remove-btn:hover { color: var(--danger); }
+
+.seek {
+  flex: 1;
+}
+
+.time {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.volume-row {
+  gap: 8px;
+}
+.volume-row .icon { font-size: 1rem; flex-shrink: 0; }
+.volume {
+  flex: 1;
+  accent-color: var(--accent);
+}
+.volume-label {
+  width: 42px;
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.master-row {
+  background: var(--panel-alt);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.master-row label {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.track-list, .effects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.effects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.effect-item {
+  background: var(--panel-alt);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.effect-trigger {
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  flex: 1;
+  text-align: left;
+}
+.effect-trigger:hover { background: #303044; }
+.effect-trigger:active { background: var(--accent); color: #1a1a1a; }
+
+footer {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  padding: 10px 20px 30px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 4px;
+  background: #3a3a48;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  cursor: pointer;
+}

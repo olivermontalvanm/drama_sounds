@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drama Sounds — Mesa de sonido</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>🎭 Drama Sounds</h1>
+  <p class="subtitle">Mesa de sonido para tu audiodrama</p>
+  <button id="stop-all-btn" class="danger-btn">⏹ Detener todo</button>
+</header>
+
+<main>
+  <!-- NARRADOR -->
+  <section class="panel" id="narrator-panel">
+    <h2>🎙️ Narrador</h2>
+    <div id="narrator-empty" class="empty-state">
+      <label class="file-btn">
+        + Cargar audio del narrador
+        <input type="file" id="narrator-input" accept="audio/*" hidden>
+      </label>
+    </div>
+    <div id="narrator-track" class="track narrator-track hidden">
+      <div class="track-row">
+        <button id="narrator-play" class="play-btn" aria-label="Reproducir/Pausar">▶️</button>
+        <span id="narrator-name" class="track-name">—</span>
+        <button id="narrator-remove" class="remove-btn" title="Quitar">✕</button>
+      </div>
+      <div class="track-row">
+        <input type="range" id="narrator-seek" min="0" max="100" value="0" step="0.1" class="seek">
+      </div>
+      <div class="track-row">
+        <span class="time" id="narrator-time">0:00 / 0:00</span>
+      </div>
+      <div class="track-row volume-row">
+        <span class="icon">🔊</span>
+        <input type="range" id="narrator-volume" min="0" max="100" value="100" class="volume">
+        <span id="narrator-volume-label" class="volume-label">100%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SONIDOS DE FONDO -->
+  <section class="panel" id="background-panel">
+    <h2>🌲 Sonidos de fondo</h2>
+    <div class="track-row volume-row master-row">
+      <span class="icon">🎚️</span>
+      <label for="background-master-volume">Volumen general de fondo</label>
+      <input type="range" id="background-master-volume" min="0" max="100" value="100" class="volume">
+      <span id="background-master-volume-label" class="volume-label">100%</span>
+    </div>
+    <div id="background-list" class="track-list"></div>
+    <label class="file-btn">
+      + Añadir sonido de fondo
+      <input type="file" id="background-input" accept="audio/*" multiple hidden>
+    </label>
+  </section>
+
+  <!-- EFECTOS DE SONIDO -->
+  <section class="panel" id="effects-panel">
+    <h2>⚡ Efectos de sonido</h2>
+    <p class="hint">Ej: pasos, tormenta, lluvia, puerta, viento. Haz clic en un efecto para reproducirlo una vez (se pueden superponer).</p>
+    <div id="effects-list" class="effects-grid"></div>
+    <label class="file-btn">
+      + Añadir efecto
+      <input type="file" id="effect-input" accept="audio/*" multiple hidden>
+    </label>
+  </section>
+</main>
+
+<footer>
+  <p>Tus pistas se guardan en este navegador (IndexedDB) para que no tengas que volver a cargarlas.</p>
+</footer>
+
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
