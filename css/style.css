@@ -146,6 +146,67 @@ main {
 }
 .remove-btn:hover { color: var(--danger); }
 
+.mini-btn {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mini-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+.mini-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1a1a;
+}
+
+.auto-advance-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.auto-advance-label input { accent-color: var(--accent); }
+
+.narrator-line {
+  padding: 8px 8px 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.narrator-line.active {
+  border: 1px solid var(--accent);
+  background: #2c2436;
+}
+.line-number {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  width: 22px;
+  flex-shrink: 0;
+}
+.line-select-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  text-align: left;
+  font-size: 0.95rem;
+  padding: 6px 4px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.line-select-btn:hover { color: var(--accent-strong); }
+
 .seek {
   flex: 1;
 }
